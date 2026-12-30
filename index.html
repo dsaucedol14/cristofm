@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cristo FM</title>
+<meta name="claude:search" content="Propuesta de rediseño del sitio de Cristo FM, estación de radio cristiana digital de Poza Rica. Muestra el botón para escuchar en vivo, el siguiente programa, la programación por día con las fotos de los conductores, eventos, directorio de iglesias, donaciones y contacto. Azul marino, rojo y blanco. Página web de radio, radio station website.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800;900&display=swap">
+<style>
+:root{--navy:#001d3a;--deep:#00142a;--red:#dc0010;--soft:#c8d6e6;--line:#d5dce4;--mut:#4b5d70}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:#fff;color:var(--navy);font:400 17px/1.55 "Albert Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:0}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%}
+h1,h2{font-weight:900;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,50px)}h3{font-weight:800;font-size:20px;line-height:1.2}
+a{color:inherit}:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.band{padding:clamp(48px,7vw,88px) max(16px,calc((100% - 1200px)/2),4vw)}
+.navy{background:var(--navy);color:#fff}.red{background:var(--red);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 26px;border:0;border-radius:27px;background:var(--red);color:#fff;font:800 18px/1 "Albert Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}.btn.w{background:#fff;color:var(--navy)}.btn svg{flex:none}
+.lead{margin-top:14px;max-width:60ch}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<style>
+.top{background:var(--navy);color:#fff;padding:18px max(16px,calc((100% - 1200px)/2),4vw) 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.top img{width:168px;height:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.top nav a{display:flex;align-items:center;min-height:44px;font-weight:600;font-size:16px;text-decoration:none;color:var(--soft)}
+.top nav a:hover{color:#fff;text-decoration:underline}
+.hero{padding:clamp(28px,4vw,48px) max(16px,calc((100% - 1200px)/2),4vw) clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.hero h1{font-size:clamp(38px,6vw,68px)}
+.hero p{color:var(--soft)}
+.go{display:grid;gap:16px;justify-items:start}
+.go b{color:#fff;font-weight:800}
+.wall{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--deep)}
+.wall img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+@media(max-width:700px){.top{padding-top:14px}.top img{width:140px}.top{gap:4px}.top nav{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.top nav a{flex:none}.hero{grid-template-columns:minmax(0,1fr)}.go .btn{width:100%}.wall{grid-template-columns:repeat(4,minmax(0,1fr))}.wall img:nth-child(n+13){display:none}.go{justify-items:stretch}}
+</style>
+<header class="top"><a href="#inicio"><img src="img/logo.png" width="710" height="285" alt="Cristo FM online"></a>
+<nav aria-label="Principal"><a href="#programacion">Programación</a><a href="#eventos">Eventos</a><a href="#salon">Salón Espíritu Santo</a><a href="#iglesias">Iglesias</a><a href="#donar">Donar</a></nav></header>
+<main>
+<section class="navy" id="inicio">
+<div class="hero"><div><h1>La Palabra de Dios, en vivo desde Poza Rica</h1><p class="lead">Estación de radio digital sin fines de lucro. Mensajes, consejería y alabanza con las voces de nuestras iglesias.</p></div>
+<div class="go"><a class="btn play" href="https://cristofm.online/"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1.8v16.4a1 1 0 0 0 1.5.9l14-8.2a1 1 0 0 0 0-1.8l-14-8.2A1 1 0 0 0 1 1.8z" fill="currentColor"/></svg><span>Escuchar en vivo</span></a><p id="next"></p></div></div>
+<div class="wall" id="wall" role="img" aria-label="Conductores de los programas de Cristo FM"></div>
+</section>
+
+<style>
+.days{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}
+.days button{min-height:46px;padding:0 18px;border:2px solid var(--navy);border-radius:23px;background:#fff;color:var(--navy);font:800 16px/1 "Albert Sans",system-ui,sans-serif;cursor:pointer}
+.days button[aria-pressed=true]{background:var(--navy);color:#fff}
+.shows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px 28px;align-content:start}
+.shows li{display:grid;grid-template-columns:124px minmax(0,1fr);gap:18px;align-items:center}
+.shows img{width:124px;height:124px;border-radius:14px;object-fit:cover}
+.shows b{display:block;color:var(--red);font-weight:900;font-size:24px;line-height:1.1;margin-bottom:4px}
+.shows p{color:var(--mut);font-size:16px;line-height:1.35;margin-top:4px}
+@media(max-width:600px){.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.days button{padding:0 4px}.shows li{grid-template-columns:104px minmax(0,1fr)}.shows img{width:104px;height:104px}}
+</style>
+<section class="band" id="programacion"><h2>Programación</h2><p class="lead">Hora del centro de México.</p>
+<div class="days" id="days" role="group" aria-label="Día de la semana"></div><ul class="shows" id="shows" aria-live="polite"></ul></section>
+
+<style>
+.ev{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px 64px;align-items:end}
+.ev .btn{margin-top:26px}
+.ev li a{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #ffffff66;text-decoration:none;font-weight:600}
+.ev li a:hover span{text-decoration:underline}.ev li b{font-weight:900}
+@media(max-width:760px){.ev{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band red" id="eventos"><div class="ev"><div><h2>Concierto de la Fe con Juan Carlos Alvarado</h2><p class="lead">Así celebramos el décimo aniversario de Cristo FM en el estadio Jara Corona de Poza Rica. Revive la transmisión completa.</p><a class="btn w" href="https://www.youtube.com/watch?v=Dn-naksZnnc">Ver el concierto</a></div>
+<ul id="evs"></ul></div></section>
+
+<style>
+.sal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px 56px;align-items:center}
+.sal img{width:100%;height:auto;border-radius:18px;aspect-ratio:1.9;object-fit:cover}
+.sal dl{margin:22px 0 26px;display:grid;gap:14px}.sal dt{font-weight:600;color:var(--mut);font-size:16px}.sal dd{margin:0;font-weight:800;font-size:21px;line-height:1.25}
+@media(max-width:760px){.sal{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="salon"><div class="sal"><div><h2>Te esperamos en el Salón Espíritu Santo</h2>
+<dl><div><dt>Reunión general</dt><dd>Domingos, 10:00 am</dd></div><div><dt>Oración de Unidad</dt><dd>Primer martes del mes, 7:00 pm</dd></div><div><dt>Dirección</dt><dd>Prol. 20 de Noviembre 55, col. Obrera, zona centro, Poza Rica, Veracruz</dd></div></dl>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Prolongaci%C3%B3n+20+de+Noviembre+55+Obrera+Poza+Rica+Veracruz">Cómo llegar</a></div>
+<img src="img/salon.jpg" width="1086" height="380" alt="Reunión en el Salón Espíritu Santo"></div></section>
+
+<style>
+.igl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 44px;margin-top:30px}
+.igl li{padding:20px 0;border-top:1px solid #ffffff40}
+.igl p{color:var(--soft);font-size:16px;line-height:1.45;margin-top:5px}.igl .h{color:#fff;font-weight:600}
+.igl a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:16px}
+</style>
+<section class="band navy" id="iglesias"><h2>Encuentra una iglesia cerca de ti</h2><ul class="igl" id="igl"></ul></section>
+
+<style>
+.don{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px 64px}
+.don .btn{margin-top:26px}.con li{padding:12px 0;border-top:1px solid #ffffff66}
+.con span{display:block;font-size:16px}.con a{font-weight:800;font-size:20px;overflow-wrap:anywhere;display:inline-block;padding:4px 0}
+footer{background:var(--deep);color:var(--soft);padding:28px max(16px,calc((100% - 1200px)/2),4vw) 34px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:15px}
+.bar{display:none}
+@media(max-width:760px){.don{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bar{display:block;position:sticky;bottom:0;background:var(--deep);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}.bar .btn{width:100%;min-height:50px}}
+</style>
+<section class="band red" id="donar"><div class="don"><div><h2>Esta radio la sostienen quienes la escuchan</h2><p class="lead">Cristo FM no tiene fines de lucro. Seguimos al aire gracias a las donaciones directas de nuestros cristoescuchas, porque lo que por gracia recibimos, gratis lo impartimos.</p><a class="btn w" href="https://wa.me/527821337574?text=Hola%2C%20quiero%20hacer%20una%20donaci%C3%B3n%20a%20Cristo%20FM">Quiero donar</a></div>
+<ul class="con" id="contacto"><li><span>Cabina y WhatsApp</span><a href="https://wa.me/527821337574">782 133 7574</a></li><li><span>Correo</span><a href="mailto:cristofmdirector@hotmail.com">cristofmdirector@hotmail.com</a></li><li><span>Redes</span><a href="https://www.facebook.com/Yoescuchocristofm">Facebook</a> &nbsp; <a href="https://instagram.com/yoescuchocristofm">Instagram</a> &nbsp; <a href="https://www.youtube.com/@YoEscuchoCristoFm">YouTube</a></li></ul></div></section>
+</main>
+<footer><span>© 2026 Cristo FM Online</span><span>Propuesta de rediseño, no es el sitio oficial</span></footer>
+<div class="bar"><a class="btn play" href="https://cristofm.online/"><span>Escuchar en vivo</span></a></div>
+<script>{
+// Pega aquí la dirección del audio en vivo; mientras esté vacía, el botón abre cristofm.online
+const STREAM='';
+const $=i=>document.getElementById(i);
+const D=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+// [foto, programa, conductor, días (1=lunes), hora 24 h]
+const P=[
+[1,'Diario de Fe','Angélica de la Cruz y Silvano Salazar',[1,2,3,4,5],'08:00'],
+[2,'Consejeras, palabras a tiempo','Zuli Ramírez',[1],'09:00'],
+[3,'Fuerza para Vivir','Ps. Alejandro Hernández y Ps. Elena Viramontes',[1,5],'11:00'],
+[4,'Todo es Posible','Ps. Verónica Saldivar',[2],'09:00'],
+[6,'Una Voz en el Desierto','Ps. Esteban Hernández',[2],'11:00'],
+[5,'La Gran Comisión','Ps. Benita Patiño',[2],'13:00'],
+[7,'Suenan las Trompetas','Ps. Diego Luna',[2],'17:00'],
+[8,'Hasta los Confines de la Tierra','Ps. Luz María Herrera',[3],'10:00'],
+[9,'Proclamando la Paz de Dios','Ps. Israel González y Ps. Guille Atzin',[3],'14:00'],
+[10,'Pasos de Fe','Miguel Osorio',[3],'16:30'],
+[11,'Que Ruja el León','Aisha Baltazar',[4],'16:00'],
+[12,'Luz en el Camino','Rev. Luis Santillán',[4],'18:00'],
+[13,'Palabra para el Alma','Ps. Minerva Ramírez',[5],'15:00'],
+[14,'El Redil de las Ovejas','Ps. Daniel Sánchez',[5],'17:00'],
+[15,'Caminando con Cristo','Armando Orozco',[5],'18:00'],
+[16,'Club Niños de Hoy','Ps. Luz María Mendoza',[6],'10:00'],
+[17,'Un Encuentro con Dios','Ps. Ignacia Castañeda',[6],'11:00'],
+[18,'Dosis Perfecta','Dra. Karen Pineda',[6],'12:00'],
+[19,'Más que un Amigo','Ps. David Rhaziel',[6],'14:00'],
+[21,'Frecuencia 3:16','Daniel Saucedo León',[6],'15:00'],
+[20,'Oyendo y Recibiendo','Ps. Noé Cantellano',[6],'16:00']];
+const h12=t=>{const[h,m]=t.split(':');return(h%12||12)+':'+m+(h<12?' am':' pm')};
+const on=d=>P.filter(p=>p[3].includes(d)).sort((a,b)=>a[4]<b[4]?-1:1);
+const now=()=>{const f=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Mexico_City',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return[['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(f.weekday),f.hour+':'+f.minute]};
+const next=()=>{const[d,t]=now();for(let i=0;i<8;i++){const e=(d+i)%7,p=on(e).find(x=>i||x[4]>t);if(p){$('next').innerHTML=`Siguiente programa: <b>${p[1]}</b>, ${i==0?'hoy':i==1?'mañana':D[e].toLowerCase()} a la${p[4].startsWith('13')?'':'s'} ${h12(p[4])}`;return}}};
+next();setInterval(next,30000);
+$('wall').innerHTML=[21,2,9,11,14,1,10,16,18,3,8,19,4,12,7,17,15,13,5,20,6].map(i=>`<img src="img/p${i}.jpg" width="320" height="320" alt="">`).join('');
+const today=now()[0],show=d=>{$('shows').innerHTML=on(d).map(p=>`<li><img src="img/p${p[0]}.jpg" width="320" height="320" alt=""><div><b>${h12(p[4])}</b><h3>${p[1]}</h3><p>${p[2]}</p></div></li>`).join('');document.querySelectorAll('#days button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==d))};
+$('days').innerHTML=[1,2,3,4,5,6].map(d=>`<button id="d${d}" data-d="${d}">${D[d]}</button>`).join('');
+$('days').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.d)};
+show(today||1);
+$('evs').innerHTML=[['Día del Niño',2026],['Día de la Mujer',2026],['Concierto',2024],['Concierto',2023],['Concierto',2021],['Concierto de la Unidad',2020]].map(e=>`<li><a href="https://cristofm.online/galer%C3%ADa"><span>${e[0]}, fotos</span><b>${e[1]}</b></a></li>`).join('');
+const m=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+$('igl').innerHTML=[
+['Nuevo Amanecer','Ps. Luz María Mendoza','2 de Abril 51, col. División de Oriente','Miércoles 7:00 pm, domingos 2:30 pm'],
+['Restauración y Vida','','5 de Mayo 400, col. Adolfo Ruiz Cortines, Coatzintla','Jueves 6:00 pm, domingos 4:00 pm'],
+['Monte de Sión','Ps. Benita Patiño','Margarita 3, col. 25 de Enero, Poza Rica','Jueves 6:00 pm, domingos 3:00 pm'],
+['La Vid Verdadera','Ps. Daniel Sánchez','Del Sol 34, Tajín, Coatzintla','Domingos 5:00 pm'],
+['Shalom Hillel','Ps. Israel González y Guille Atzin','Independencia 209, col. Manuel Ávila Camacho','Miércoles 7:00 pm, domingos 11:00 am'],
+['Vida Nueva para el Mundo','Ps. David Razhiel Ibáñez','Heroica Veracruz s/n, col. Las Vegas, Poza Rica','Viernes 7:00 pm, domingos 11:00 am'],
+['Castillo del Rey','Ps. Alejandro Hernández y Elena Viramontes','Francisco Villa 422, col. Dr. Fausto Dávila Solís, Poza Rica','Jueves 6:00 pm, domingos 11:00 am']
+].map(i=>`<li><h3>${i[0]}</h3><p class="h">${i[3]}</p>${i[1]?`<p>${i[1]}</p>`:''}<p>${i[2]}</p><a href="${m(i[2]+' Veracruz')}">Ver en el mapa</a></li>`).join('');
+if(STREAM){const a=new Audio();a.preload='none';const bs=document.querySelectorAll('.play');const l=t=>bs.forEach(b=>b.lastElementChild.textContent=t);
+a.onplaying=()=>l('Pausar');a.onpause=()=>l('Escuchar en vivo');a.onerror=()=>l('Sin señal, intenta de nuevo');
+bs.forEach(b=>b.onclick=e=>{e.preventDefault();if(a.paused){a.src=STREAM;l('Conectando…');a.play().catch(()=>l('Sin señal, intenta de nuevo'))}else a.pause()})}
+}</script>
+</body></html>
