@@ -37,7 +37,7 @@ a{color:inherit}:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
 @media(max-width:700px){.top{padding-top:14px}.top img{width:140px}.top{gap:4px}.top nav{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.top nav a{flex:none}.hero{grid-template-columns:minmax(0,1fr)}.go .btn{width:100%}.wall{grid-template-columns:repeat(4,minmax(0,1fr))}.wall img:nth-child(n+13){display:none}.go{justify-items:stretch}}
 </style>
 <header class="top"><a href="#inicio"><img src="img/logo.png" width="710" height="285" alt="Cristo FM online"></a>
-<nav aria-label="Principal"><a href="#programacion">Programación</a><a href="#eventos">Eventos</a><a href="#salon">Salón Espíritu Santo</a><a href="#iglesias">Iglesias</a><a href="#donar">Donar</a></nav></header>
+<nav aria-label="Principal"><a href="#programacion">Programación</a><a href="#youtube">YouTube</a><a href="#eventos">Eventos</a><a href="#salon">Salón Espíritu Santo</a><a href="#iglesias">Iglesias</a><a href="#donar">Donar</a></nav></header>
 <main>
 <section class="navy" id="inicio">
 <div class="hero"><div><h1>La Palabra de Dios, en vivo desde Poza Rica</h1><p class="lead">Estación de radio digital sin fines de lucro. Mensajes, consejería y alabanza con las voces de nuestras iglesias.</p></div>
@@ -58,6 +58,15 @@ a{color:inherit}:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
 </style>
 <section class="band" id="programacion"><h2>Programación</h2><p class="lead">Hora del centro de México.</p>
 <div class="days" id="days" role="group" aria-label="Día de la semana"></div><ul class="shows" id="shows" aria-live="polite"></ul></section>
+
+<style>
+.yt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px 56px;align-items:center}
+.yt p{color:var(--soft)}.yt .btn{margin-top:26px}
+.yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:var(--deep)}
+@media(max-width:760px){.yt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band navy" id="youtube"><div class="yt"><div><h2>Míranos en YouTube</h2><p class="lead">Vuelve a ver Diario de Fe, conciertos y transmisiones de la estación. Aquí aparece siempre lo más reciente del canal.</p><a class="btn" href="https://www.youtube.com/@YoEscuchoCristoFm?sub_confirmation=1">Suscribirme al canal</a></div>
+<iframe src="https://www.youtube.com/embed/videoseries?list=UUBpoUxVWJI9Ocdc7zDKo8nw" title="Videos recientes de CristoFm Online en YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></section>
 
 <style>
 .ev{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px 64px;align-items:end}
@@ -94,16 +103,21 @@ a{color:inherit}:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
 .con span{display:block;font-size:16px}.con a{font-weight:800;font-size:20px;overflow-wrap:anywhere;display:inline-block;padding:4px 0}
 footer{background:var(--deep);color:var(--soft);padding:28px max(16px,calc((100% - 1200px)/2),4vw) 34px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:15px}
 .bar{display:none}
+#dock{position:fixed;right:16px;bottom:16px;z-index:9;width:min(420px,calc(100% - 32px));background:var(--deep);color:#fff;border-radius:18px;overflow:hidden;box-shadow:0 12px 40px #0008}
+#dock[hidden]{display:none}#dock div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 6px 18px;font-weight:800}
+#dock button{min-height:44px;padding:0 14px;border:0;background:none;color:#fff;font:600 16px/1 "Albert Sans",system-ui,sans-serif;cursor:pointer}
+#dock iframe{display:block;width:100%;height:250px;border:0}#dock a{display:block;padding:12px 18px;font-size:15px;color:var(--soft)}
 @media(max-width:760px){.don{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.bar{display:block;position:sticky;bottom:0;background:var(--deep);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}.bar .btn{width:100%;min-height:50px}}
+@media(max-width:700px){.bar{display:block;position:sticky;bottom:0;background:var(--deep);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}.bar .btn{width:100%;min-height:50px}.bar[hidden]{display:none}}
 </style>
 <section class="band red" id="donar"><div class="don"><div><h2>Esta radio la sostienen quienes la escuchan</h2><p class="lead">Cristo FM no tiene fines de lucro. Seguimos al aire gracias a las donaciones directas de nuestros cristoescuchas, porque lo que por gracia recibimos, gratis lo impartimos.</p><a class="btn w" href="https://wa.me/527821337574?text=Hola%2C%20quiero%20hacer%20una%20donaci%C3%B3n%20a%20Cristo%20FM">Quiero donar</a></div>
-<ul class="con" id="contacto"><li><span>Cabina y WhatsApp</span><a href="https://wa.me/527821337574">782 133 7574</a></li><li><span>Correo</span><a href="mailto:cristofmdirector@hotmail.com">cristofmdirector@hotmail.com</a></li><li><span>Redes</span><a href="https://www.facebook.com/Yoescuchocristofm">Facebook</a> &nbsp; <a href="https://instagram.com/yoescuchocristofm">Instagram</a> &nbsp; <a href="https://www.youtube.com/@YoEscuchoCristoFm">YouTube</a></li></ul></div></section>
+<ul class="con" id="contacto"><li><span>Cabina y WhatsApp</span><a href="https://wa.me/527821337574">782 133 7574</a></li><li><span>Correo</span><a href="mailto:cristofmdirector@hotmail.com">cristofmdirector@hotmail.com</a></li><li><span>Redes</span><a href="https://www.facebook.com/Yoescuchocristofm">Facebook</a> &nbsp; <a href="https://instagram.com/yoescuchocristofm">Instagram</a> &nbsp; <a href="https://www.youtube.com/@YoEscuchoCristoFm">YouTube</a> &nbsp; <a href="https://www.tiktok.com/@yoescuchocristofm">TikTok</a></li><li><span>App para Android</span><a href="https://play.google.com/store/apps/details?id=com.hooprod.cristofm">Descargar en Google Play</a></li></ul></div></section>
 </main>
 <footer><span>© 2026 Cristo FM Online</span><span>Propuesta de rediseño, no es el sitio oficial</span></footer>
 <div class="bar"><a class="btn play" href="https://cristofm.online/"><span>Escuchar en vivo</span></a></div>
+<div id="dock" hidden role="region" aria-label="Radio en vivo"><div>Cristo FM en vivo<button id="cerrar" type="button">Cerrar</button></div><span id="caja"></span><a href="https://cristofm.online/">¿No se escucha? Abrir en cristofm.online</a></div>
 <script>{
-// Pega aquí la dirección del audio en vivo; mientras esté vacía, el botón abre cristofm.online
+// Pega aquí la dirección del audio en vivo; mientras esté vacía, el botón abre el reproductor de Zeno
 const STREAM='';
 const $=i=>document.getElementById(i);
 const D=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
@@ -154,5 +168,8 @@ $('igl').innerHTML=[
 if(STREAM){const a=new Audio();a.preload='none';const bs=document.querySelectorAll('.play');const l=t=>bs.forEach(b=>b.lastElementChild.textContent=t);
 a.onplaying=()=>l('Pausar');a.onpause=()=>l('Escuchar en vivo');a.onerror=()=>l('Sin señal, intenta de nuevo');
 bs.forEach(b=>b.onclick=e=>{e.preventDefault();if(a.paused){a.src=STREAM;l('Conectando…');a.play().catch(()=>l('Sin señal, intenta de nuevo'))}else a.pause()})}
+else{const f=document.querySelector('.bar');
+document.querySelectorAll('.play').forEach(b=>b.onclick=e=>{e.preventDefault();if($('dock').hidden){$('caja').innerHTML='<iframe src="https://zeno.fm/player/cristofm979" title="Reproductor de Cristo FM" allow="autoplay"></iframe>';$('dock').hidden=false;f.hidden=true}});
+$('cerrar').onclick=()=>{$('caja').innerHTML='';$('dock').hidden=true;f.hidden=false}}
 }</script>
 </body></html>
